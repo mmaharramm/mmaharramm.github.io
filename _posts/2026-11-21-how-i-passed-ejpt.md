@@ -9,9 +9,6 @@ excerpt: "My eJPT exam experience: preparation, exam day and what I'd do differe
 published: true       # set to true when the guide is ready to go live
 ---
 
-<!-- Pictures: put them in /images/guides/ejpt/ (strip metadata first), then:
-     ![Short description](/images/guides/ejpt/file-name.png) -->
-
 <img width="1287" height="994" alt="INE eJPT certificate" src="/images/certs/ejpt-certificate.jpg" />
 
 

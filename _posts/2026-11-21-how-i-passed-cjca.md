@@ -9,9 +9,6 @@ excerpt: "My CJCA exam experience: preparation, exam day and what I'd do differe
 published: true       # set to true when the guide is ready to go live
 ---
 
-<!-- Pictures: put them in /images/guides/cjca/ (strip metadata first), then:
-     ![Short description](/images/guides/cjca/file-name.png) -->
-
 <img width="1760" height="1244" alt="HTB CJCA certificate" src="/images/certs/cjca-certificate.jpg" />
 
 

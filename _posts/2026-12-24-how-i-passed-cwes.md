@@ -9,9 +9,6 @@ excerpt: "My CWES exam experience: preparation, exam day, the report and what I'
 published: true       # set to true when the guide is ready to go live
 ---
 
-<!-- Pictures: put them in /images/guides/cwes/ (strip metadata first), then:
-     ![Short description](/images/guides/cwes/file-name.png) -->
-
 <img width="1760" height="1244" alt="HTB CWES certificate" src="/images/certs/cwes-certificate.jpg" />
 
 
