@@ -22,8 +22,6 @@ I would recommend this certification to anyone who wants to start in cybersecuri
 
 I already had eJPT, which gave me the offensive basics, but my job was on the defensive side. I wanted a certification that connects the two, where I attack something and then have to detect and explain the same activity from the logs.
 
-CJCA was exactly that. It's also from Hack The Box, which means the exam is built on real labs, not on memorizing answers.
-
 ## My Background Going In
 
 Before this exam I had:
@@ -42,7 +40,7 @@ My recommendations:
 - Take notes for every module, including the commands **and** what they showed you.
 - Build small cheatsheets as you go: enumeration, shells, privilege escalation, and the log sources you would check for each attack.
 - Do the skills assessments without looking at the solutions.
-- For every attack you learn, ask yourself: what would this look like in the logs? That question is half of the exam.
+- For every attack you learn, ask yourself: what would this look like in the logs?
 
 If you feel weak in one of the two sides, spend extra time there. Most people come in strong on either offense or defense, rarely both.
 
@@ -52,17 +50,17 @@ The HTB Academy path is the main resource. These are the modules I would focus o
 
 - [Windows Fundamentals by HTB](https://academy.hackthebox.com/app/module/49)
 - [Linux Fundamentals by HTB](https://academy.hackthebox.com/app/module/18)
-- [Windows Command Line by HTB](https://academy.hackthebox.com/app/module/167) – **Very important!**
+- [Windows Command Line by HTB](https://academy.hackthebox.com/app/module/167)
 - [Intro to Penetration Testing by HTB](https://academy.hackthebox.com/app/module/295)
 - [Incident Handling Process by HTB](https://academy.hackthebox.com/app/module/148)
-- [Windows Event Logs by HTB](https://academy.hackthebox.com/app/module/216) – **Extremely important!**
+- [Windows Event Logs by HTB](https://academy.hackthebox.com/app/module/216)
 - [Security Monitoring & SIEM by HTB](https://academy.hackthebox.com/app/module/211)
 
 On top of that, do a couple of easy Linux and Windows machines on HTB to practice the full flow, from the first scan to root, without a walkthrough.
 
 ## Exam Day
 
-The exam runs over several days in an isolated lab, so you don't have to rush. Use that time well.
+The exam runs for 5 days in an isolated lab, so you don't have to rush. Use that time well.
 
 - Read the letter of engagement before anything else. It tells you what is in scope and what the client wants from each phase.
 - In the offensive phase, enumerate everything first and write down every host, service and credential you find.
