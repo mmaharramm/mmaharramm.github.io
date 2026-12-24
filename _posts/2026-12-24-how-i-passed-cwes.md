@@ -17,7 +17,7 @@ published: true       # set to true when the guide is ready to go live
 
 ## Overview
 
-CWES is a fully practical exam. You get a scope, a letter of engagement and a set of web applications, and you have to find the vulnerabilities, exploit them and then write it all up as a real penetration testing report. No multiple choice, no hints.
+CWES is a fully practical exam. You get a scope, a letter of engagement and a set of web applications, and you have to find the vulnerabilities, exploit them and then write it all up as a real penetration testing report.
 
 Don't underestimate the report. Finding the bugs is only half of the work.
 
@@ -27,7 +27,7 @@ I would recommend this certification to anyone who wants to get into web applica
 
 Web is where I spend most of my time outside work. I hunt on bug bounty programs, and I wanted a structured way to fill the gaps in my web testing instead of learning bug classes randomly from writeups.
 
-The CWES path covers almost every bug class you will run into on a real target, and the exam forces you to chain them together like in a real engagement. That was the part I was missing.
+The CWES path covers almost every bug class you will run into on a real target, and the exam forces you to chain them together like in a real engagement.
 
 ## My Background Going In
 
@@ -50,7 +50,7 @@ My recommendations:
 - Do the skills assessments without looking at your notes first. Then check what you missed.
 - Make a checklist of the modules and mark what you actually understand, not what you have only read.
 
-Before booking the exam I went back through all of my notes to look for gaps. The weakest parts were not the attacks, they were **recon** and **reporting**. I had cheatsheets for SQL injection, SSRF, XXE and the rest, but no clear step-by-step for enumerating a single target and nothing for the report. So I built both before starting.
+Before booking the exam I went back through all of my notes to look for gaps. I had cheatsheets for SQL injection, SSRF, XXE and the rest, but no clear step-by-step for enumerating a single target and nothing for the report. So I built both before starting.
 
 **Enumerate more!** Most of the exam is finding where the bugs are. If your enumeration is weak, you will never reach the part where you exploit them. Fuzz for virtual hosts, directories, files and parameters, and fingerprint everything before you attack.
 
@@ -60,11 +60,13 @@ One small tip that saved me some time: when you fuzz as a logged-in user, pass y
 ffuf -w wordlist.txt -u http://target/FUZZ -b "PHPSESSID=<your session>"
 ```
 
+Also, **remove every variation of "logout"** (logout, log-out, signout, sign-out and similar) from your wordlists before fuzzing as a logged-in user. Otherwise the fuzzer hits the logout endpoint, your session dies, and the rest of the run returns nothing. You will never know why you are not finding anything.
+
 ### Resources, Labs & Practice
 
 The HTB Academy path is the main resource, and it is enough for the exam if you really go through it. Here are the modules I would pay the most attention to:
 
-- Using Web Proxies – Burp will be open the whole time, get comfortable with it.
+- Using Web Proxies – Burp will be open the whole time, get comfortable with it. Install the **Turbo Intruder** extension too. Intruder in Burp Community is heavily throttled, and Turbo Intruder makes fuzzing and brute-forcing inside Burp much faster.
 - Web Fuzzing and Information Gathering – **Very important!** This is where the exam starts.
 - SQL Injection Fundamentals and SQLMap Essentials.
 - Server-side Attacks – SSRF, SSTI, SSI and XSLT.
@@ -76,7 +78,6 @@ The HTB Academy path is the main resource, and it is enough for the exam if you 
 On top of the path I used:
 
 - **PortSwigger Web Security Academy** for extra labs on the topics I felt weak in.
-- **Jason Haddix's The Bug Hunter's Methodology** for recon. It's built for bug bounty, so it's wider than what you need for the exam, but it changes how you think about attack surface.
 
 ## Exam Day
 
