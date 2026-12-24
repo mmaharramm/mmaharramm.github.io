@@ -81,7 +81,7 @@ On top of the path I used:
 
 ## Exam Day
 
-Read the letter of engagement carefully before touching anything. It tells you what is in scope and what is not, so plan around it.
+Keep the letter of engagement open next to your notes. The in-scope finding types are basically a checklist of what to look for in every app, and the out-of-scope list tells you what not to waste time on, like self-XSS or scanner output you haven't verified.
 
 My approach was simple:
 
@@ -104,7 +104,7 @@ I wrote my report in **SysReptor**, which has the HTB report designs built in, a
 - **Write for the client, not for the examiner.** No comments about the lab, just findings, impact and remediation like a real engagement.
 - Every finding needs evidence, a severity with a reason behind it and a fix that a developer can actually apply.
 
-Give yourself enough time for it. Mine ended up at more than 70 pages.
+Give yourself enough time for it. Mine ended up at more than 100 pages.
 
 ## Was It Worth It?
 
