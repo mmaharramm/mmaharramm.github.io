@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 title: "Junior Penetration Tester"
 code: "eJPT"
 issuer: "INE Security"

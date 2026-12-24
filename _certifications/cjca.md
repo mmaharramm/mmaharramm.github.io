@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 title: "Certified Junior Cybersecurity Associate"
 code: "CJCA"
 issuer: "Hack The Box"
