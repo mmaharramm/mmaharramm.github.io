@@ -43,19 +43,23 @@ If you are in a similar position, don't worry. The course behind the exam starts
 
 The main resource is INE's Penetration Testing Student learning path, which is made for this exam. Go through it fully and do every lab, the videos alone won't be enough.
 
+INE's own course is good, but I also went through the **HTB Academy CPTS path**, and honestly it was more than enough. It goes way beyond what this exam asks for, so if you have access to it, the eJPT will feel much easier.
+
 My recommendations:
 
 - Take notes for every section, with the commands **and** what they returned.
 - Build a simple cheatsheet: host discovery, port scanning, service enumeration, common exploits, password attacks and pivoting.
 - Get comfortable with **Metasploit**. You don't need to be an expert, but you need to move fast with it.
-- Practice pivoting until it feels normal. Routing through a compromised host is the part that confuses most people.
+- Practice pivoting until it feels like second nature. Routing through a compromised host is the part that confuses most people.
 - Learn the basics of web testing too, like directory brute-forcing, login brute-forcing and spotting a vulnerable CMS.
+- **Know how to use WPScan with its flags!** Enumerating users, plugins and themes (`--enumerate u,vp,vt`) and brute-forcing a login (`-U users.txt -P passwords.txt`) should be something you can do without looking it up.
 
 **Enumerate more!** Most of the questions are answered by good enumeration, not by fancy exploits. If you scan properly and read the output carefully, half of the exam is already done.
 
 ### Resources, Labs & Practice
 
 - **INE Penetration Testing Student path** – the official course, enough for the exam if you do all the labs.
+- **HTB Academy CPTS path** – much more than the exam needs, and the reason the exam felt comfortable for me.
 - **Easy machines on Hack The Box or TryHackMe** – do a few without walkthroughs, from the first scan to root.
 - The basic Linux and Windows modules on HTB Academy if you need to fill gaps in the command line.
 
