@@ -12,6 +12,9 @@ published: true       # set to true when the guide is ready to go live
 <!-- Pictures: put them in /images/guides/cjca/ (strip metadata first), then:
      ![Short description](/images/guides/cjca/file-name.png) -->
 
+<img width="1760" height="1244" alt="HTB CJCA certificate" src="/images/certs/cjca-certificate.jpg" />
+
+
 ## Overview
 
 Don't let the word "junior" fool you. CJCA is a fully hands-on exam that tests both sides of the job: first you attack a corporate network, then you sit on the other side and work the SIEM alerts that the same kind of attack produces. At the end you write it all up in a professional report.

@@ -12,6 +12,9 @@ published: true       # set to true when the guide is ready to go live
 <!-- Pictures: put them in /images/guides/ejpt/ (strip metadata first), then:
      ![Short description](/images/guides/ejpt/file-name.png) -->
 
+<img width="1287" height="994" alt="INE eJPT certificate" src="/images/certs/ejpt-certificate.jpg" />
+
+
 ## Overview
 
 eJPT was my first certification, and I think it's a really good first step into penetration testing. The exam is practical: you get access to a lab network, and every answer has to come from the lab itself. You find the hosts, enumerate them, exploit them, pivot to the next network and pull out the data the questions ask for.

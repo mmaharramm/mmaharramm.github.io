@@ -12,6 +12,9 @@ published: true       # set to true when the guide is ready to go live
 <!-- Pictures: put them in /images/guides/cwes/ (strip metadata first), then:
      ![Short description](/images/guides/cwes/file-name.png) -->
 
+<img width="1760" height="1244" alt="HTB CWES certificate" src="/images/certs/cwes-certificate.jpg" />
+
+
 ## Overview
 
 CWES is a fully practical exam. You get a scope, a letter of engagement and a set of web applications, and you have to find the vulnerabilities, exploit them and then write it all up as a real penetration testing report. No multiple choice, no hints.
