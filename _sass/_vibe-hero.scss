@@ -77,11 +77,13 @@ body {
   }
 }
 
-/* Map-label halo: the tagline sits over the ghosted drawing, so give its glyphs a
-   paper-coloured keyline. Keeps local contrast >= 4.5:1 wherever the art passes behind. */
+/* The name and tagline used to carry a paper-coloured halo, so their glyphs stayed legible
+   where the ghosted hero drawing passed behind them. That art is off (--vh-art: none), so the
+   halo has nothing left to do and only bloomed the large type on high-contrast and OLED
+   screens. No text-shadow here on purpose: the plate is flat, so the type carries its own
+   contrast. If the art is ever switched back on, bring back a single 1px keyline rather than
+   the old six-layer stack. */
 .hx-hero__tagline,
 .hx-hero__name {
-  text-shadow:
-    0 0 1px var(--vh-halo), 0 0 2px var(--vh-halo), 0 0 3px var(--vh-halo),
-    0 0 3px var(--vh-halo), 0 0 8px var(--vh-halo), 0 0 14px var(--vh-halo);
+  text-shadow: none;
 }
