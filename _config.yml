@@ -72,7 +72,6 @@ exclude:
   - .ruby-version
   - assets/js/_main.js
   - assets/js/plugins
-  - AGENTS.md
   - Gemfile
   - Gemfile.lock
   - LICENSE

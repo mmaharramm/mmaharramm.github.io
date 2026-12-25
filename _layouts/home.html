@@ -19,7 +19,6 @@ layout: default
       {% if h.greeting_line and h.greeting_line != "" %}<p class="hx-hero__prompt">{{ h.greeting_line }}</p>{% endif %}
       <h1 class="hx-hero__name" data-decode>{{ author.name }}</h1>
       <p class="hx-hero__tagline">{{ h.tagline | join: " &middot; " }}<span class="hx-cursor" aria-hidden="true"></span></p>
-      <a class="hx-btn hx-btn--primary blog-entry" href="{{ '/blog/' | relative_url }}">Read the blog <span aria-hidden="true">&rarr;</span></a>
     </div>
   </header>
 

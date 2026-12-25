@@ -118,8 +118,8 @@ body {
    Top navigation (brand left, back-to-top centre, mono links right)
    ========================================================================== */
 
-$hx-nav-centered: 1360px; /* bar width from which the links fit in half the bar (ghost centred) */
-$hx-nav-compact: 810px;   /* bar width below which the page links fold into the ☰ menu */
+$hx-nav-centered: 1090px; /* bar width from which the links fit in half the bar (ghost centred) */
+$hx-nav-compact: 700px;   /* bar width below which the page links fold into the ☰ menu */
 $hx-nav-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
 .hx-nav__row {
