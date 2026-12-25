@@ -1,0 +1,52 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+---
+
+<main id="main" class="blog-index">
+  <header class="blog-heading">
+    <h1>{{ page.title }}</h1>
+    <a class="hx-crumb__back" href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-rss" aria-hidden="true"></i> RSS feed</a>
+  </header>
+
+  <div class="blog-tools">
+    <p id="post-count" role="status">{{ site.posts.size }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %}</p>
+    <label class="blog-search" hidden>
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <span class="hx-sr">Search posts by title, topic or tag</span>
+      <input type="search" placeholder="Search posts" aria-controls="blog-posts">
+    </label>
+  </div>
+
+  <ul class="blog-list" id="blog-posts">
+    {% for post in site.posts %}
+      {% assign credential = site.certifications | where: 'code', post.cert | first %}
+      <li data-tags="{{ post.tags | join: ' ' | escape }} {{ post.categories | join: ' ' | escape }}">
+        <a class="blog-row" href="{{ post.url | relative_url }}">
+          <span class="blog-row__art" aria-hidden="true">
+            {% if post.cert and credential.badge %}
+              <img src="{{ credential.badge | relative_url }}" alt="" width="68" height="68" loading="lazy">
+            {% else %}
+              <i class="fas fa-file-lines"></i>
+            {% endif %}
+          </span>
+          <div class="blog-row__body">
+            <p class="blog-meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+              {% if post.cert %}<span>Exam guide</span>{% elsif post.categories.size > 0 %}<span>{{ post.categories | join: ' · ' | escape }}</span>{% endif %}
+            </p>
+            <h2>{{ post.title | escape }}</h2>
+            {% if post.excerpt %}<p class="blog-excerpt">{{ post.excerpt | strip_html | strip | truncatewords: 36 | escape_once }}</p>{% endif %}
+          </div>
+          <span class="blog-row__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  <div class="blog-empty" hidden>
+    <p>No posts match your search.</p>
+    <button class="hx-btn" type="button">Clear search</button>
+  </div>
+</main>
+<script type="module" src="{{ '/assets/js/lib/blog-search.js' | relative_url }}"></script>
