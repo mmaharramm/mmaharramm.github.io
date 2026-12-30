@@ -118,15 +118,23 @@ body {
    Top navigation (brand left, back-to-top centre, mono links right)
    ========================================================================== */
 
-$hx-nav-centered: 1090px; /* bar width from which the links fit in half the bar (ghost centred) */
-$hx-nav-compact: 700px;   /* bar width below which the page links fold into the ☰ menu */
+/* Bar width below which the page links fold into the ☰ menu. It has to leave room for
+   the brand, the ghost and every link at once, so it goes up when a link is added to
+   _data/navigation.yml. Check it after any nav change: the brand must not be clipped at
+   one pixel above this width. */
+$hx-nav-compact: 900px;
 $hx-nav-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
 .hx-nav__row {
-  /* brand | ghost | links — equal outer columns keep the ghost exactly centred when the
-     links fit in half the bar; narrower, the links take their natural width (see below). */
+  /* brand | ghost | links.
+
+     Both outer columns are 1fr, so when the links fit in half the bar they and the brand
+     take the same width and the ghost lands exactly in the middle. The links column has a
+     min-content floor, so when they do not fit it keeps its full width and takes the
+     difference out of the brand column instead of overflowing leftward across the ghost.
+     The brand floors at 0 and ellipsises, which is why it is the one that gives way. */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(min-content, 1fr);
   align-items: center;
   column-gap: 0.75rem;
 }
@@ -169,8 +177,9 @@ $hx-nav-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", 
   &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 
+/* No min-width: 0 here. As a grid item it would then contribute nothing to its column's
+   min-content size, and the floor on the links column above would have no effect. */
 .hx-nav__menu {
-  min-width: 0;
   justify-self: stretch;
 }
 
@@ -237,9 +246,6 @@ $hx-nav-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", 
   }
 }
 
-@container hxnav (max-width: #{$hx-nav-centered - 0.02px}) {
-  .hx-nav__row { grid-template-columns: auto minmax(0, 1fr) auto; }
-}
 @container hxnav (max-width: #{$hx-nav-compact - 0.02px}) {
   .hx-nav .greedy-nav {
     .visible-links .hx-nav__page { display: none; }
