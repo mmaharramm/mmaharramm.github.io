@@ -1,0 +1,867 @@
+/* ==========================================================================
+   /bug-bounty/ (layout: bugbounty)
+
+   A long single page: the methodology prose, then the toolkit as 16 stages.
+   Because it is long, a sticky rail on the left says where you are, how far
+   through you have read, and which steps you have ticked off.
+
+   Layout decisions worth knowing before editing:
+   - The rail is a real list of anchor links in the markup, so the page works
+     with JavaScript blocked. bb-tracker.js only adds highlight and ticks.
+   - Everything that can be an anchor target gets scroll-margin-top, because
+     .masthead is position: fixed and the find bar is sticky beneath it, so without
+     it every heading you jump to would land behind one or the other.
+   - The rail collapses to a horizontal scroller under 1024px rather than
+     disappearing, so the phone reader still gets the stage names.
+   ========================================================================== */
+
+$bb-rail: 15rem;
+$bb-stick: 5.5rem;        /* clears the fixed masthead */
+$bb-stick-tool: 9rem;     /* clears the masthead and the sticky find bar beneath it */
+
+.hx-bb {
+  max-width: 1240px;
+}
+
+/* ---- header -------------------------------------------------------------- */
+
+.hx-bbhead {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 1.6rem;
+  padding: 2rem 1.6rem 1.7rem;
+  border-radius: 14px;
+  background: var(--hx-hero-bg);
+  color: var(--hx-hero-text);
+}
+
+.hx-bbhead__eyebrow {
+  position: relative;
+  margin: 0 0 0.35rem;
+  font-family: $hx-mono;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hx-hero-muted);
+}
+
+.hx-bbhead__title {
+  position: relative;
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 4.2vw, 2.3rem);
+  line-height: 1.15;
+  color: var(--hx-hero-text);
+}
+
+.hx-bbhead__lede {
+  position: relative;
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--hx-hero-muted);
+}
+
+.hx-bbhead__stats {
+  position: relative;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.2rem;
+  margin: 1.3rem 0 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  b {
+    font-family: $hx-mono;
+    font-size: 1.25rem;
+    color: var(--hx-hero-accent);
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: var(--hx-hero-muted);
+  }
+}
+
+/* ---- grid ---------------------------------------------------------------- */
+
+.hx-bb__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: $bb-rail minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+}
+
+.hx-bb__doc { min-width: 0; }
+
+/* ---- the tracker rail ---------------------------------------------------- */
+
+.hx-bbrail {
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: $bb-stick;
+    /* Sticky makes the rail its own stacking context, so the find box's results list
+       cannot escape it on z-index alone. The content cards are position: relative and
+       come later in the document, which would otherwise win. Stays under the masthead
+       at 20. */
+    z-index: 10;
+  }
+}
+
+.hx-bbrail__inner {
+  padding: 0.9rem 1rem 0.7rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 12px;
+  background: var(--hx-surface);
+
+  @media (min-width: 1024px) {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - #{$bb-stick} - 1.5rem);
+  }
+}
+
+.hx-bbrail__scroll {
+  @media (min-width: 1024px) {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Empty unless the script has moved the find box in here. */
+.hx-bbrail__findslot:empty { display: none; }
+
+.hx-bbrail__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.hx-bbrail__title {
+  font-size: 0.76rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.hx-bbrail__count {
+  font-family: $hx-mono;
+  font-size: 0.76rem;
+  color: var(--hx-accent);
+}
+
+.hx-bbrail__bar {
+  height: 3px;
+  margin: 0.5rem 0 0;
+  border-radius: 3px;
+  background: var(--hx-pill-bg);
+  overflow: hidden;
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--hx-accent);
+    transition: width 0.25s ease;
+  }
+}
+
+.hx-bbrail__hint {
+  margin: 0.55rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--global-text-color-light);
+}
+
+.hx-bbrail__group {
+  margin: 1rem 0 0.3rem;
+  font-family: $hx-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.hx-bbrail__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hx-bbrail__item {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.hx-bbrail__link {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 5px 5px 0;
+  color: var(--global-text-color);
+  text-decoration: none;
+  font-size: 0.84rem;
+  line-height: 1.35;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--hx-pill-bg);
+    color: var(--hx-accent-strong);
+    text-decoration: none;
+  }
+}
+
+.hx-bbrail__n {
+  flex: 0 0 1.5em;
+  font-family: $hx-mono;
+  font-size: 0.74rem;
+  color: var(--global-text-color-light);
+}
+
+.hx-bbrail__label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.hx-bbrail__item.is-current .hx-bbrail__link {
+  border-left-color: var(--hx-accent);
+  background: var(--hx-pill-bg);
+  font-weight: 600;
+}
+
+.hx-bbrail__item.is-current .hx-bbrail__n {
+  color: var(--hx-accent);
+}
+
+.hx-bbrail__item.is-done .hx-bbrail__label {
+  color: var(--global-text-color-light);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* The tick is hidden until the script unhides it, so nobody is shown a control
+   that cannot remember its own state. */
+.hx-bbrail__tick {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--global-border-color);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover { border-color: var(--hx-accent); }
+
+  &[aria-pressed="true"] {
+    border-color: var(--hx-accent);
+    background: var(--hx-accent);
+  }
+}
+
+.hx-bbrail__foot { margin: 0.7rem 0 0; }
+
+.hx-bbrail__reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.74rem;
+  color: var(--global-text-color-light);
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover { color: var(--hx-accent); }
+}
+
+/* Narrow screens: a horizontal strip instead of a column, still clickable. */
+@media (max-width: 1023px) {
+  .hx-bbrail__bar,
+  .hx-bbrail__hint,
+  .hx-bbrail__foot { display: none; }
+
+  .hx-bbrail__list {
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+    scrollbar-width: thin;
+  }
+
+  /* Measure the active label at its final weight when scrolling it into view. */
+  .hx-bbrail__link,
+  .hx-bbrail__link span { transition-property: color, background-color, border-color; }
+
+  .hx-bbrail__item { flex: 0 0 auto; }
+  .hx-bbrail__tick { display: none; }
+
+  .hx-bbrail__link {
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 5px 5px 0 0;
+    white-space: nowrap;
+  }
+
+  .hx-bbrail__item.is-current .hx-bbrail__link {
+    border-left-color: transparent;
+    border-bottom-color: var(--hx-accent);
+  }
+}
+
+/* ---- the prose half ------------------------------------------------------ */
+
+.hx-bbprose {
+  h2 {
+    margin: 2.2rem 0 0.6rem;
+    padding-top: 0.2rem;
+    font-size: 1.3rem;
+    scroll-margin-top: $bb-stick-tool;
+    /* Wide screens move the find box into the rail, so nothing sticky sits over
+       the column and the heading only has the masthead to clear. */
+    @media (min-width: 1024px) { scroll-margin-top: $bb-stick; }
+
+    &:first-of-type { margin-top: 0.4rem; }
+  }
+
+  h3 {
+    margin: 1.6rem 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  p, li { line-height: 1.65; }
+
+  blockquote {
+    margin: 1.2rem 0;
+    padding: 0.2rem 0 0.2rem 1rem;
+    border-left: 3px solid var(--hx-accent);
+    font-style: normal;
+  }
+
+  table {
+    font-size: 0.88rem;
+  }
+
+  pre {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  > :first-child { margin-top: 0; }
+}
+
+/* ---- the toolkit --------------------------------------------------------- */
+
+.hx-bbtools {
+  margin-top: 1.2rem;
+  scroll-margin-top: $bb-stick-tool;
+    /* Wide screens move the find box into the rail, so nothing sticky sits over
+       the column and the heading only has the masthead to clear. */
+    @media (min-width: 1024px) { scroll-margin-top: $bb-stick; }
+}
+
+/* Find a tool by name.
+
+   Two homes, picked by width, with the script moving the node between them. See the
+   comment on `place()` in bb-tracker.js.
+
+   Narrow screens get the rules here: sticky at the top of the reading column. One line
+   tall, so the only thing it hides is a strip of whatever scrolls under it, and every
+   heading below carries a matching scroll-margin so none of them land behind it.
+
+   Not position: fixed in either mode. The theme footer is pinned to the bottom of the
+   window and paints over fixed overlays whatever their z-index, so a floating bar
+   disappears the moment the footer comes into view. */
+.hx-bbfind {
+  position: sticky;
+  top: $bb-stick;
+  z-index: 20;
+  margin: 0 0 1rem;
+
+  /* No display of its own, so the user-agent [hidden] rule holds, but be explicit:
+     a filter box must never appear on a page where the script did not run. */
+  &[hidden] { display: none; }
+}
+
+/* Wide screens: inside the rail, which is sticky already. Static here, and the results
+   escape the 15rem column as an overlay rather than pushing the tracker down the page. */
+.hx-bbfind.is-in-rail {
+  position: relative;
+  top: auto;
+  margin: 0 0 0.7rem;
+
+  .hx-bbfind__bar {
+    flex-wrap: wrap;
+    padding: 0.3rem 0.45rem;
+    box-shadow: none;
+  }
+
+  /* flex-basis 0, not auto: an input's natural width is its size attribute, which is
+     wider than the rail and would push itself onto a line of its own. */
+  .hx-bbfind__input {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 0.8rem;
+  }
+
+  .hx-bbfind__key { display: none; }   /* no room, and the shortcut still works */
+
+  .hx-bbfind__count {
+    flex: 1 0 100%;
+    order: 3;
+    padding: 0.15rem 0.1rem 0;
+    white-space: normal;
+
+    &:empty { display: none; }
+  }
+
+  .hx-bbfind__results {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 30;
+    width: 23rem;
+    max-width: 58vw;
+  }
+}
+
+.hx-bbfind__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 10px;
+  background: var(--hx-surface);
+  box-shadow: 0 1px 2px rgba(16, 24, 20, 0.05), 0 6px 18px rgba(16, 24, 20, 0.08);
+}
+
+html[data-theme="dark"] .hx-bbfind__bar {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* The results list, opening downward under the bar. */
+.hx-bbfind__results {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0.3rem;
+  max-height: min(17rem, 45vh);   /* a short phone must still see the box it typed in */
+  overflow-y: auto;
+  border: 1px solid var(--global-border-color);
+  border-radius: 10px;
+  background: var(--hx-surface);
+  box-shadow: 0 1px 2px rgba(16, 24, 20, 0.05), 0 6px 18px rgba(16, 24, 20, 0.08);
+
+  &[hidden] { display: none; }
+
+  li { margin: 0; }
+}
+
+html[data-theme="dark"] .hx-bbfind__results {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.hx-bbfind__hit {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { background: var(--hx-pill-bg); }
+}
+
+.hx-bbfind__results li.is-active .hx-bbfind__hit {
+  background: var(--hx-pill-bg);
+  box-shadow: inset 2px 0 0 var(--hx-accent);
+}
+
+.hx-bbfind__hit-name {
+  font-family: $hx-mono;
+  font-size: 0.84rem;
+  color: var(--hx-accent-strong);
+  overflow-wrap: anywhere;
+}
+
+.hx-bbfind__hit-stage {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+}
+
+.hx-bbfind__more {
+  padding: 0.3rem 0.5rem 0.15rem;
+  font-size: 0.72rem;
+  color: var(--global-text-color-light);
+}
+
+/* The card you jumped to, flashed briefly so you can see which one answered. */
+.hx-bbtool.is-found {
+  border-color: var(--hx-accent);
+  box-shadow: 0 0 0 3px var(--hx-glow);
+}
+
+.hx-bbfind__icon {
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+}
+
+.hx-bbfind__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-family: $hx-mono;
+  font-size: 0.86rem;
+  color: var(--global-text-color);
+
+  &:focus { outline: none; box-shadow: none; }
+
+  &::placeholder { color: var(--global-text-color-light); }
+
+  /* Chrome's own clear affordance duplicates the one next to it. */
+  &::-webkit-search-cancel-button { display: none; }
+}
+
+@media (max-width: 560px) {
+  .hx-bbfind__hit-stage,
+  .hx-bbfind__key { display: none; }
+
+  .hx-bbfind__input { font-size: 16px; }
+}
+
+.hx-bbfind__count {
+  flex: 0 0 auto;
+  font-family: $hx-mono;
+  font-size: 0.72rem;
+  color: var(--hx-accent);
+  white-space: nowrap;
+}
+
+.hx-bbfind__key {
+  flex: 0 0 auto;
+  padding: 0 0.35rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 4px;
+  background: var(--hx-pill-bg);
+  font-family: $hx-mono;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+}
+
+.hx-bbfind__clear,
+.hx-bblink {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.74rem;
+  color: var(--global-text-color-light);
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover { color: var(--hx-accent); }
+}
+
+.hx-bbfind__empty {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+}
+
+/* A stage whose cards have all been filtered out keeps its place in the rail, greyed,
+   rather than vanishing and making the list jump. */
+.hx-bbrail__item.is-dimmed .hx-bbrail__link {
+  opacity: 0.35;
+}
+
+.hx-bbpipe {
+  margin: 1.4rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 10px;
+  background: var(--hx-pill-bg);
+}
+
+.hx-bbpipe__label {
+  margin: 0 0 0.5rem;
+  font-family: $hx-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.hx-bbpipe__steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.1rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  counter-reset: bbpipe;
+
+  li {
+    display: flex;
+    align-items: center;
+
+    &::after {
+      content: "\2192";
+      margin: 0 0.45rem;
+      color: var(--global-text-color-light);
+    }
+
+    &:last-child::after { content: none; }
+  }
+
+  a {
+    font-family: $hx-mono;
+    font-size: 0.82rem;
+    color: var(--hx-accent);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.hx-bbpipe__cmd {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  background: var(--global-code-background-color, rgba(0, 0, 0, 0.06));
+  overflow-x: auto;
+
+  code {
+    font-family: $hx-mono;
+    font-size: 0.76rem;
+    line-height: 1.6;
+    background: none;
+    padding: 0;
+    white-space: pre;
+  }
+}
+
+.hx-bbstage {
+  margin: 2.4rem 0 0;
+  scroll-margin-top: $bb-stick-tool;
+    /* Wide screens move the find box into the rail, so nothing sticky sits over
+       the column and the heading only has the masthead to clear. */
+    @media (min-width: 1024px) { scroll-margin-top: $bb-stick; }
+
+  &[hidden] { display: none; }
+}
+
+.hx-bbtool[hidden] { display: none; }
+
+.hx-bbstage__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.hx-bbstage__num {
+  font-family: $hx-mono;
+  font-size: 0.95rem;
+  color: var(--hx-accent);
+}
+
+.hx-bbstage__title {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 1.12rem;
+}
+
+.hx-bbstage__anchor {
+  font-family: $hx-mono;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+
+  &:focus-visible { opacity: 1; }
+}
+
+.hx-bbstage__head:hover .hx-bbstage__anchor { opacity: 1; }
+
+.hx-bbstage__aim {
+  margin: 0.7rem 0 0;
+  max-width: 72ch;
+  line-height: 1.6;
+}
+
+.hx-bbstage__meta {
+  display: grid;
+  gap: 0.5rem 1.6rem;
+  margin: 0.9rem 0 0;
+
+  @media (min-width: 720px) { grid-template-columns: 1fr 1fr; }
+
+  dt {
+    font-family: $hx-mono;
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+
+  dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+}
+
+.hx-bbtool-list {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+
+  /* minmax(0, 1fr), not 1fr: the commands are white-space: pre, so an auto minimum
+     would let a long one widen its column and push the whole card off the page. */
+  @media (min-width: 900px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.hx-bbtool {
+  scroll-margin-top: $bb-stick-tool;
+  @media (min-width: 1024px) { scroll-margin-top: $bb-stick; }
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 9px;
+  background: var(--hx-surface);
+
+  &:hover { border-color: var(--hx-accent); }
+}
+
+.hx-bbtool__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.hx-bbtool__name {
+  font-family: $hx-mono;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--hx-accent-strong);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover { text-decoration: underline; }
+}
+
+.hx-bbtool__kind {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.45rem;
+  border-radius: 20px;
+  background: var(--hx-pill-bg);
+  font-family: $hx-mono;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.hx-bbtool__note {
+  margin: 0.4rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--global-text-color);
+}
+
+/* The command and its copy button are siblings in a flex row rather than the button
+   being absolutely positioned inside a scrolling box, where it would slide over the
+   text. The command wraps instead of scrolling: a pipeline is easier to read on two
+   lines than through a 3mm scrollbar. */
+.hx-bbtool__cmd {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0.45rem 0.5rem 0.6rem;
+  border-radius: 7px;
+  background: var(--global-code-background-color, rgba(0, 0, 0, 0.06));
+
+  code {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: $hx-mono;
+    font-size: 0.74rem;
+    line-height: 1.55;
+    background: none;
+    padding: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--global-text-color);
+  }
+}
+
+.hx-bbtool__copy {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 5px;
+  background: var(--hx-surface);
+  font-family: $hx-mono;
+  font-size: 0.66rem;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+
+  &:hover { border-color: var(--hx-accent); color: var(--hx-accent); }
+
+  &.is-copied { border-color: var(--hx-accent); color: var(--hx-accent); }
+}
+
+.hx-bbcredit {
+  margin: 2.4rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--global-border-color);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--global-text-color-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-bbrail__bar i,
+  .hx-bbstage__anchor { transition: none; }
+}

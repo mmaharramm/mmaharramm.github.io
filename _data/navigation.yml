@@ -6,5 +6,7 @@ main:
     url: /#certifications
   - title: "HackTheBox"
     url: /#hackthebox
+  - title: "Bug Bounty"
+    url: /#bugbounty
   - title: "Projects"
     url: /#projects

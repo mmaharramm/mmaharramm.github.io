@@ -1,0 +1,18 @@
+# The phases shown in the Bug Bounty card on the home page.
+# The full write-up of each lives on /bug-bounty/. Keep the notes to one short line.
+- name: "Understand the business"
+  note: "Where the value sits, and what would genuinely hurt if it broke. No tools."
+- name: "Lock scope and rules"
+  note: "scope-in, scope-out, rules. Verify grey-zone assets before sending traffic."
+- name: "Discover wide, passively"
+  note: "Certificates, passive sources, the archive. Coverage, not depth. No testing yet."
+- name: "Triage hard"
+  note: "Thousands down to twenty, each with a one-line what-is-this and a tier."
+- name: "Deep dive on a few"
+  note: "Three to five targets. Map the full input surface and read the JS."
+- name: "Test by bug class"
+  note: "Access control and logic first. One change at a time. Confirm, then stop."
+- name: "Report"
+  note: "Repro with controls, honest impact, and what is proven versus inferred."
+- name: "Monitor"
+  note: "New assets are the compounding edge. Test them in the misconfig window."

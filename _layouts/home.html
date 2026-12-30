@@ -121,6 +121,32 @@ layout: default
     </ul>
   </section>
 
+  <!-- ===== Bug Bounty ===== -->
+  <section class="hx-card hx-section" id="bugbounty">
+    <h2 class="hx-section-title"><span class="hx-green">&gt;</span> {{ h.bugbounty_title }}</h2>
+    <p class="hx-section-intro">{{ h.bugbounty_intro }}</p>
+
+    <ol class="hx-phases">
+      {% for p in site.data.bugbounty_phases %}
+      <li class="hx-phase">
+        <span class="hx-phase__n">{{ forloop.index0 }}</span>
+        <span class="hx-phase__body">
+          <span class="hx-phase__name">{{ p.name }}</span>
+          <span class="hx-phase__note">{{ p.note }}</span>
+        </span>
+      </li>
+      {% endfor %}
+    </ol>
+
+    {%- comment -%}Counted from the data so the number on the home page cannot drift.{%- endcomment -%}
+    {% assign bb_tools = 0 %}
+    {% for s in site.data.bugbounty_tools %}{% assign bb_tools = bb_tools | plus: s.tools.size %}{% endfor %}
+    <p class="hx-section-more">
+      <a class="hx-pill" href="{{ '/bug-bounty/' | relative_url }}"><i class="fas fa-list-check" aria-hidden="true"></i>Methodology and checklist</a>
+      <a class="hx-pill" href="{{ '/bug-bounty/#toolkit' | relative_url }}"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>{{ bb_tools }} tools in {{ site.data.bugbounty_tools.size }} stages</a>
+    </p>
+  </section>
+
   <!-- ===== Projects ===== -->
   <section class="hx-card hx-section" id="projects">
     <h2 class="hx-section-title"><span class="hx-green">&gt;</span> {{ h.projects_title }}</h2>

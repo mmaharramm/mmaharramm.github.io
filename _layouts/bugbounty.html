@@ -1,0 +1,223 @@
+---
+layout: default
+---
+{% include base_path %}
+{% assign method = site.data.bugbounty_method %}
+{% assign stages = site.data.bugbounty_tools %}
+{% assign tool_count = 0 %}{% assign cmd_count = 0 %}
+{% for s in stages %}
+  {% assign tool_count = tool_count | plus: s.tools.size %}
+  {% for t in s.tools %}{% if t.cmd %}{% assign cmd_count = cmd_count | plus: 1 %}{% endif %}{% endfor %}
+{% endfor %}
+{% assign step_total = method.size | plus: stages.size %}
+
+<main class="hx-home hx-bb" id="main">
+
+  <nav class="hx-crumb" aria-label="Breadcrumb">
+    <a href="{{ '/#bugbounty' | relative_url }}" class="hx-crumb__back"><span aria-hidden="true">&larr;</span> Home</a>
+    <span class="hx-crumb__path" aria-hidden="true">~/<b>bug-bounty</b></span>
+  </nav>
+
+  <header class="hx-bbhead">
+    <div class="hx-hero__grid" aria-hidden="true"></div>
+    <p class="hx-bbhead__eyebrow">Methodology and toolkit</p>
+    <h1 class="hx-bbhead__title">{{ page.title }}</h1>
+    <p class="hx-bbhead__lede">{{ page.excerpt }}</p>
+    <ul class="hx-bbhead__stats">
+      <li><b>8</b><span>phases</span></li>
+      <li><b>{{ stages.size }}</b><span>tool stages</span></li>
+      <li><b>{{ tool_count }}</b><span>tools</span></li>
+      <li><b>{{ cmd_count }}</b><span>commands</span></li>
+    </ul>
+  </header>
+
+  <div class="hx-bb__grid">
+
+    {%- comment -%}
+      The tracker rail. It is progressively enhanced: with no JavaScript it is still a
+      plain list of anchor links, which is why every item is a real <a href="#id">.
+      bb-tracker.js adds the scroll-spy highlight, the progress figure and the tick marks.
+    {%- endcomment -%}
+    <aside class="hx-bbrail" id="bb-rail" aria-label="Page tracker"
+           data-bb-rail data-bb-total="{{ step_total }}">
+      <div class="hx-bbrail__inner">
+
+        {%- comment -%}
+          Where the find box lives on a wide screen. bb-tracker.js moves it in here and
+          back out again on a narrow one, because the rail is only a column when there
+          is room for one. Empty in the markup so the page works without the script.
+        {%- endcomment -%}
+        <div class="hx-bbrail__findslot" data-bb-find-slot></div>
+
+        <div class="hx-bbrail__head">
+          <span class="hx-bbrail__title">Where you are</span>
+          <span class="hx-bbrail__count" data-bb-count aria-live="polite">0 / {{ step_total }}</span>
+        </div>
+        <div class="hx-bbrail__bar" aria-hidden="true"><i data-bb-bar style="width:0%"></i></div>
+        <p class="hx-bbrail__hint" data-bb-hint hidden>Tick a step to mark it done. Kept in this browser only.</p>
+
+        {%- comment -%}
+          Only the lists scroll. Keeping the counter and the bar outside this box means
+          they stay in view when the rail has to scroll itself to follow you down the page.
+        {%- endcomment -%}
+        <div class="hx-bbrail__scroll">
+        <p class="hx-bbrail__group">Method</p>
+        <ol class="hx-bbrail__list">
+          {% for m in method %}
+          <li class="hx-bbrail__item" data-bb-item="{{ m.id }}">
+            <button type="button" class="hx-bbrail__tick" data-bb-tick="{{ m.id }}" hidden
+                    aria-label="Mark {{ m.label | escape }} as done" aria-pressed="false"></button>
+            <a href="#{{ m.id }}" class="hx-bbrail__link">
+              <span class="hx-bbrail__n" aria-hidden="true">{% if m.n != "" %}{{ m.n }}{% else %}&middot;{% endif %}</span>
+              <span class="hx-bbrail__label">{{ m.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+
+        <p class="hx-bbrail__group">Toolkit</p>
+        <ol class="hx-bbrail__list">
+          {% for s in stages %}
+          <li class="hx-bbrail__item" data-bb-item="{{ s.slug }}">
+            <button type="button" class="hx-bbrail__tick" data-bb-tick="{{ s.slug }}" hidden
+                    aria-label="Mark {{ s.name | escape }} as done" aria-pressed="false"></button>
+            <a href="#{{ s.slug }}" class="hx-bbrail__link">
+              <span class="hx-bbrail__n" aria-hidden="true">{{ s.num }}</span>
+              <span class="hx-bbrail__label">{{ s.name }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+        </div>
+
+        <p class="hx-bbrail__foot">
+          <button type="button" class="hx-bbrail__reset" data-bb-reset hidden>Clear progress</button>
+        </p>
+      </div>
+    </aside>
+
+    <div class="hx-bb__doc">
+
+      {%- comment -%}
+        Find a tool. It has to be reachable from anywhere on the page, including the
+        methodology half where the toolkit is still thousands of pixels away, which is
+        why it carries its own results list: typing up here filters cards you cannot
+        see, so the list is what makes the search usable before you reach them.
+
+        It lives in two places depending on the width, and the script moves it:
+          wide   inside the sticky tracker rail, where it is permanently on screen and
+                 covers nothing at all;
+          narrow here, sticky at the top of the column, because there is no rail column
+                 to put it in. Headings carry a matching scroll-margin, $bb-stick-tool.
+
+        Hidden until bb-tracker.js unhides it. A filter box that does nothing is worse
+        than no filter box, and with no script the page is still a complete document.
+      {%- endcomment -%}
+      <div class="hx-bbfind" data-bb-find hidden role="search">
+        <div class="hx-bbfind__bar">
+          <i class="fas fa-magnifying-glass hx-bbfind__icon" aria-hidden="true"></i>
+          <label class="hx-sr" for="bb-find">Find a tool by name</label>
+          <input id="bb-find" class="hx-bbfind__input" type="search" autocomplete="off"
+                 spellcheck="false" role="combobox" aria-expanded="false"
+                 aria-controls="bb-find-results" aria-autocomplete="list"
+                 placeholder="Find a tool: ffuf, nuclei, buckets, resolver">
+          <span class="hx-bbfind__count" data-bb-find-count aria-live="polite"></span>
+          <kbd class="hx-bbfind__key" data-bb-find-key title="Press / to jump here, Enter to go to the first match">/</kbd>
+          <button type="button" class="hx-bbfind__clear" data-bb-find-clear hidden>clear</button>
+        </div>
+        <ul class="hx-bbfind__results" id="bb-find-results" data-bb-find-results hidden></ul>
+      </div>
+
+      <article class="hx-card hx-bbprose" id="method">
+        {{ content }}
+      </article>
+
+      {%- comment -%}
+        The toolkit. Every stage carries an aim, the question that has to be answered
+        before moving on, and the artefact it leaves behind, so the list reads as a
+        pipeline rather than a pile of links.
+      {%- endcomment -%}
+      <section class="hx-card hx-bbtools" id="toolkit" aria-labelledby="toolkit-h">
+        <h2 class="hx-section-title" id="toolkit-h"><span class="hx-green">&gt;</span> The toolkit, stage by stage</h2>
+        <p class="hx-section-intro">
+          {{ tool_count }} tools across {{ stages.size }} stages, ordered the way the work runs, with
+          {{ cmd_count }} commands to copy. Each stage states what it is for, the question to answer
+          before moving on, and the files it leaves behind for the next one. Scanner output is a lead,
+          not a finding. The placeholder host throughout is <code>target.tld</code>, and none of this
+          belongs outside a program's written scope.
+        </p>
+
+        <p class="hx-bbfind__empty" data-bb-find-empty hidden>
+          Nothing matches that. <button type="button" class="hx-bblink" data-bb-find-clear>Show all {{ tool_count }} tools</button>
+        </p>
+
+        <div class="hx-bbpipe">
+          <p class="hx-bbpipe__label">The short pipeline</p>
+          <ol class="hx-bbpipe__steps">
+            <li><a href="#scope-assets">Scope</a></li>
+            <li><a href="#subdomains">Subdomains</a></li>
+            <li><a href="#resolve">Resolve</a></li>
+            <li><a href="#probing">Probe</a></li>
+            <li><a href="#urls">Crawl</a></li>
+            <li><a href="#vuln-checks">Check</a></li>
+          </ol>
+          <pre class="hx-bbpipe__cmd"><code>subfinder -d target.tld -all -silent | anew subs.txt
+puredns resolve subs.txt -r resolvers.txt -w resolved.txt
+httpx -l resolved.txt -sc -title -td -silent -o live.txt
+katana -list live.txt -jc -silent | anew urls.txt
+nuclei -l live.txt -s medium,high,critical -rl 20</code></pre>
+        </div>
+
+        {% for s in stages %}
+        <section class="hx-bbstage" id="{{ s.slug }}" aria-labelledby="h-{{ s.slug }}">
+          <header class="hx-bbstage__head">
+            <span class="hx-bbstage__num" aria-hidden="true">{{ s.num }}</span>
+            <h3 class="hx-bbstage__title" id="h-{{ s.slug }}">{{ s.name }}</h3>
+            <a class="hx-bbstage__anchor" href="#{{ s.slug }}" aria-label="Link to {{ s.name | escape }}">#</a>
+          </header>
+          <p class="hx-bbstage__aim">{{ s.aim }}</p>
+          <dl class="hx-bbstage__meta">
+            <div><dt>Before you move on</dt><dd>{{ s.gate }}</dd></div>
+            <div><dt>Leaves behind</dt><dd>{{ s.out }}</dd></div>
+          </dl>
+
+          <ul class="hx-bbtool-list">
+            {% for t in s.tools %}
+            {% capture hay %}{{ t.name }} {{ t.kind }} {{ s.name }} {{ t.note }}{% endcapture %}
+            <li class="hx-bbtool" data-bb-tool="{{ t.name | downcase | escape }}"
+                data-bb-label="{{ t.name | escape }}" data-bb-stagename="{{ s.num }} {{ s.name | escape }}"
+                data-bb-hay="{{ hay | downcase | strip_newlines | escape }}">
+              <p class="hx-bbtool__head">
+                <a class="hx-bbtool__name" href="{{ t.url }}" target="_blank" rel="noopener noreferrer">{{ t.name }}</a>
+                <span class="hx-bbtool__kind hx-bbtool__kind--{{ t.kind }}">{{ t.kind }}</span>
+              </p>
+              <p class="hx-bbtool__note">{{ t.note }}</p>
+              {% if t.cmd %}
+              <div class="hx-bbtool__cmd">
+                <code>{{ t.cmd }}</code>
+                <button type="button" class="hx-bbtool__copy" data-bb-copy hidden>copy</button>
+              </div>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+
+        <p class="hx-bbcredit">
+          The stage structure and the tool inventory follow the
+          <a href="https://bugbounty.beacon.host/" target="_blank" rel="noopener noreferrer">bug bounty recon toolkit</a>
+          directory curated by MAX (@MAXdeg0), which is kept link-checked and is worth a bookmark.
+          The notes, commands and the gate questions here are mine, written from using them.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+{%- comment -%}
+  relative_url, not base_path: base_path is absolute (site.url), so on a local preview
+  served from 127.0.0.1 the module would be cross-origin and silently refused.
+{%- endcomment -%}
+<script type="module" src="{{ '/assets/js/lib/bb-tracker.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

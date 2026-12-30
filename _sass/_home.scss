@@ -414,3 +414,58 @@ $hx-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", mon
 }
 
 @media (prefers-reduced-motion: reduce) { .hx-hero__status-dot { animation: none; } }
+
+/* ==========================================================================
+   Bug Bounty: the engagement phases, numbered from 0 the way the page is.
+   Two columns from 700px so eight rows do not become a long scroll.
+   ========================================================================== */
+
+.hx-phases {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem 2rem;
+
+  @media (min-width: 700px) { grid-template-columns: 1fr 1fr; }
+}
+
+.hx-phase {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--global-border-color);
+
+  /* last row of each column keeps its rule only when the grid is single column */
+  &:last-child { border-bottom: none; }
+}
+
+.hx-phase__n {
+  font-family: $hx-mono;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--hx-accent);
+  flex: 0 0 1.4em;
+
+  &::before { content: "0"; opacity: 0; }   /* keeps single digits aligned */
+}
+
+.hx-phase__body { display: block; }
+
+.hx-phase__name {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hx-phase__note {
+  display: block;
+  color: var(--global-text-color-light);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.hx-section-more {
+  margin: 1.4rem 0 0;
+}

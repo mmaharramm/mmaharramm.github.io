@@ -20,6 +20,8 @@ certifications_intro: "Hands-on certifications in threat hunting and penetration
 hackthebox_title: "HackTheBox"
 hackthebox_intro: "Walkthroughs of retired Hack The Box machines and challenges."
 htb_profile: ""          # e.g. https://app.hackthebox.com/profile/<id> — blank hides the link
+bugbounty_title: "Bug Bounty"
+bugbounty_intro: "An engagement end to end: cutting thousands of hosts down to the few worth testing, then working those by bug class. Recon is a funnel, not a collection."
 projects_title: "Projects"
 projects_intro: "Things I've built, broken, or automated."
 
