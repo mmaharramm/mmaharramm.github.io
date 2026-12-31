@@ -100,7 +100,7 @@ kramdown:
   input                  : GFM
   hard_wrap              : false
   auto_ids               : true
-  header_links           : true
+  header_links           : false   # no permalink icon beside headings; ids still come from auto_ids
   footnote_nr            : 1
   entity_output          : as_char
   toc_levels             : 1..6
