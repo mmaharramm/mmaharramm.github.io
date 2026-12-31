@@ -147,8 +147,10 @@ layout: default
         <p class="hx-section-intro">
           {{ tool_count }} tools across {{ stages.size }} stages, ordered the way the work runs, with
           {{ cmd_count }} commands to copy. Each stage states what it is for, the question to answer
-          before moving on, and the files it leaves behind for the next one. Scanner output is a lead,
-          not a finding. The placeholder host throughout is <code>target.tld</code>, and none of this
+          before moving on, and the files it leaves behind for the next one. The tag next to each
+          stage heading says whether it is passive, meaning nothing reaches the target, or active,
+          meaning it waits for the program's automation clause. Scanner output is a lead, not a
+          finding. The placeholder host throughout is <code>target.tld</code>, and none of this
           belongs outside a program's written scope.
         </p>
 
@@ -171,6 +173,20 @@ puredns resolve subs.txt -r resolvers.txt -w resolved.txt
 httpx -l resolved.txt -sc -title -td -silent -o live.txt
 katana -list live.txt -jc -silent | anew urls.txt
 nuclei -l live.txt -s medium,high,critical -rl 20</code></pre>
+          {%- comment -%}
+            One file chain runs through every stage. Knowing which file you are holding is
+            how you know which stage you are in, and it is the fastest way back in after a
+            break.
+          {%- endcomment -%}
+          <p class="hx-bbpipe__flow">
+            <code>apexes.txt</code> <span aria-hidden="true">&rarr;</span>
+            <code>subs.txt</code> <span aria-hidden="true">&rarr;</span>
+            <code>resolved.txt</code> <span aria-hidden="true">&rarr;</span>
+            <code>live.txt</code> <span aria-hidden="true">&rarr;</span>
+            <code>urls.txt</code> <span aria-hidden="true">&rarr;</span>
+            <code>shots/</code> <span aria-hidden="true">&rarr;</span>
+            tier&nbsp;1 list
+          </p>
         </div>
 
         {% for s in stages %}
@@ -178,6 +194,15 @@ nuclei -l live.txt -s medium,high,critical -rl 20</code></pre>
           <header class="hx-bbstage__head">
             <span class="hx-bbstage__num" aria-hidden="true">{{ s.num }}</span>
             <h3 class="hx-bbstage__title" id="h-{{ s.slug }}">{{ s.name }}</h3>
+            {%- comment -%}
+              Whether this stage puts packets on the target. It decides what you may run
+              before the program's rules say automation is allowed, so it belongs in the
+              heading rather than buried in a note.
+            {%- endcomment -%}
+            {% if s.traffic %}
+            <span class="hx-bbstage__traffic hx-bbstage__traffic--{{ s.traffic }}"
+                  title="{% case s.traffic %}{% when 'passive' %}No traffic reaches the target{% when 'active' %}The target sees these requests{% else %}Some of these reach the target, some do not{% endcase %}">{{ s.traffic }}</span>
+            {% endif %}
             <a class="hx-bbstage__anchor" href="#{{ s.slug }}" aria-label="Link to {{ s.name | escape }}">#</a>
           </header>
           <p class="hx-bbstage__aim">{{ s.aim }}</p>

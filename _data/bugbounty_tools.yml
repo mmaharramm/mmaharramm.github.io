@@ -1,10 +1,11 @@
 # The toolkit rendered on /bug-bounty/ (stage rail + cards).
 #
 # Structure per stage:
-#   num   two-digit stage number, shown in the rail
-#   slug  anchor id, must be unique
-#   name  stage heading
-#   aim   one line: what this stage is for
+#   num     two-digit stage number, shown in the rail
+#   slug    anchor id, must be unique
+#   traffic passive (no packets reach the target) | active (they see you) | mixed
+#   name    stage heading
+#   aim     one line: what this stage is for
 #   gate  the question that has to be answered before moving to the next stage
 #   out   the artefact this stage leaves behind
 #   tools name / url / kind / note / cmd (cmd optional)
@@ -20,6 +21,7 @@
 
 - num: "01"
   slug: "scope-assets"
+  traffic: "passive"
   name: "Scope and assets"
   aim: "Work out who owns what before you touch a single subdomain. Organisations, ASNs, IP ranges, certificates, acquisitions."
   gate: "Can I name every apex domain and IP range this organisation owns, and say which of them the program actually covers?"
@@ -61,6 +63,7 @@
 
 - num: "02"
   slug: "subdomains"
+  traffic: "passive"
   name: "Subdomains"
   aim: "Collect every name that has ever existed for the apexes you confirmed. Breadth now, judgement later."
   gate: "Have I pulled from passive sources, certificate logs and code search, and fed every newly found apex back to stage 01?"
@@ -109,6 +112,7 @@
 
 - num: "03"
   slug: "resolve"
+  traffic: "active"
   name: "Resolve and brute force"
   aim: "Turn a pile of candidate names into the ones that actually exist, and guess the ones nobody published."
   gate: "Is my resolver list current, and have I filtered wildcards so I am not about to probe thousands of names that all point at one host?"
@@ -147,6 +151,7 @@
 
 - num: "04"
   slug: "probing"
+  traffic: "active"
   name: "HTTP probing"
   aim: "Find which hosts answer over HTTP, what they run, and what they look like. This is the first point where the target sees you."
   gate: "Do I have a status, title, technology and server for every live host, and have I looked at the screenshots rather than the status codes?"
@@ -175,6 +180,7 @@
 
 - num: "05"
   slug: "ports"
+  traffic: "active"
   name: "Port scanning"
   aim: "The web application on 443 is the front door everybody uses. The forgotten admin panel is on another port."
   gate: "Have I checked the program rules on scanning rate and automation before any of this left my machine?"
@@ -208,6 +214,7 @@
 
 - num: "06"
   slug: "urls"
+  traffic: "mixed"
   name: "Crawling and URLs"
   aim: "Current routes from a crawler, forgotten ones from the archive. Endpoints that nobody maintains but the server still serves are where the bugs are."
   gate: "Have I deduplicated and decluttered the URL list before pointing anything at it?"
@@ -266,6 +273,7 @@
 
 - num: "07"
   slug: "js-secrets"
+  traffic: "active"
   name: "JavaScript and secrets"
   aim: "The front-end bundle documents the API better than the documentation does. It also leaks routes, keys and internal hostnames."
   gate: "Have I read the bundles for the Tier 1 targets myself, not just run an extractor over them?"
@@ -304,6 +312,7 @@
 
 - num: "08"
   slug: "parameters"
+  traffic: "active"
   name: "Parameters"
   aim: "Undocumented inputs are attack surface nobody reviewed. Find them before you start testing them."
   gate: "For each Tier 1 endpoint, do I have the parameters the front-end sends and the ones it does not?"
@@ -331,6 +340,7 @@
 
 - num: "09"
   slug: "fuzzing"
+  traffic: "active"
   name: "Content discovery and fuzzing"
   aim: "Directories, files and API routes that nothing links to. A fast fuzzer and a good wordlist, used surgically rather than at volume."
   gate: "Have I checked that automated fuzzing is permitted, and set a rate the program would not describe as an attack?"
@@ -376,6 +386,7 @@
 
 - num: "10"
   slug: "vuln-checks"
+  traffic: "active"
   name: "Vulnerability checks"
   aim: "Templates and focused scanners for the things worth catching cheaply: takeovers, misconfigurations, exposures. Leads, never findings."
   gate: "Am I treating every hit as a lead to reproduce by hand, with a control, before it goes anywhere near a report?"
@@ -418,6 +429,7 @@
 
 - num: "11"
   slug: "cloud"
+  traffic: "mixed"
   name: "Cloud and buckets"
   aim: "Storage named after the target, left open or writable. Still one of the shortest paths to real impact."
   gate: "Have I confirmed the bucket belongs to the target and not a vendor, and stopped at listing rather than downloading?"
@@ -440,6 +452,7 @@
 
 - num: "12"
   slug: "code-leaks"
+  traffic: "passive"
   name: "Code and secret leaks"
   aim: "Employees push keys and internal hostnames to public repositories. Find them, then verify them before you claim anything."
   gate: "Is the key live, does it belong to the target, and can I show what it grants without going past read?"
@@ -467,6 +480,7 @@
 
 - num: "13"
   slug: "search-engines"
+  traffic: "passive"
   name: "Internet search engines"
   aim: "Somebody has already scanned the internet. Query their results instead of generating traffic of your own."
   gate: "Have I used these before active scanning, rather than after it?"
@@ -509,6 +523,7 @@
 
 - num: "14"
   slug: "automation"
+  traffic: "mixed"
   name: "Automation and glue"
   aim: "Frameworks that chain the whole pipeline, and the small utilities that make it repeatable and diffable."
   gate: "Does my pipeline tell me what is new since the last run, and is the framework doing anything the program forbids?"
@@ -551,6 +566,7 @@
 
 - num: "15"
   slug: "wordlists"
+  traffic: "passive"
   name: "Wordlists and payloads"
   aim: "A fuzzer is only as good as the list you hand it. A target-specific list beats a big generic one every time."
   gate: "Have I built a list from this target's own JavaScript and URLs before falling back to a generic one?"
@@ -579,6 +595,7 @@
 
 - num: "16"
   slug: "programs"
+  traffic: "passive"
   name: "Programs and learning"
   aim: "Where to find a scope to work against, and where to read what other people already proved."
   gate: "Am I learning from disclosed reports on this program before guessing at it?"

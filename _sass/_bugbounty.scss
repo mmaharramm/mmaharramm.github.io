@@ -668,6 +668,25 @@ html[data-theme="dark"] .hx-bbfind__results {
   }
 }
 
+.hx-bbpipe__flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.4rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.78rem;
+  color: var(--global-text-color-light);
+
+  code {
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    background: var(--global-code-background-color, rgba(0, 0, 0, 0.06));
+    font-family: $hx-mono;
+    font-size: 0.74rem;
+    color: var(--global-text-color);
+  }
+}
+
 .hx-bbpipe__cmd {
   margin: 0;
   padding: 0.7rem 0.8rem;
@@ -713,9 +732,26 @@ html[data-theme="dark"] .hx-bbfind__results {
 
 .hx-bbstage__title {
   margin: 0;
-  flex: 1 1 auto;
   font-size: 1.12rem;
 }
+
+/* Passive or active, in the stage heading. The anchor takes the slack so the badge sits
+   next to the title it describes rather than drifting to the far edge of the card. */
+.hx-bbstage__traffic {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  font-family: $hx-mono;
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+
+  &--passive { color: var(--hx-accent); }
+}
+
+.hx-bbstage__head .hx-bbstage__anchor { margin-left: auto; }
 
 .hx-bbstage__anchor {
   font-family: $hx-mono;
