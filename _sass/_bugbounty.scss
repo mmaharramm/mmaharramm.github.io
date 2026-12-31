@@ -719,6 +719,10 @@ html[data-theme="dark"] .hx-bbfind__results {
 .hx-bbstage__head {
   display: flex;
   align-items: baseline;
+  /* The number, the longest stage name, the traffic badge and the anchor together
+     needed 230px, six more than a 320px phone leaves. Wrapping costs nothing at any
+     width where they do fit. */
+  flex-wrap: wrap;
   gap: 0.7rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--global-border-color);
@@ -905,4 +909,23 @@ html[data-theme="dark"] .hx-bbfind__results {
 @media (prefers-reduced-motion: reduce) {
   .hx-bbrail__bar i,
   .hx-bbstage__anchor { transition: none; }
+}
+
+/* ---- touch ---------------------------------------------------------------
+
+   A fingertip covers about nine millimetres, and a touch screen has no hover to
+   reveal anything. The controls below are deliberately small and quiet with a
+   mouse, which left them at 18 and 24 pixels tall on a phone, and left the stage
+   anchor as an invisible nine pixel trap next to every heading. */
+@media (pointer: coarse) {
+  .hx-bbtool__copy {
+    min-height: 32px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .hx-bbfind__input { min-height: 32px; }
+
+  /* Only ever shown on hover, so on touch it is a target with nothing in it. */
+  .hx-bbstage__anchor { display: none; }
 }

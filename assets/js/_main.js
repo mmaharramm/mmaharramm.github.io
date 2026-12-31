@@ -46,6 +46,69 @@ function toggleTheme() {
 
 
 /* ==========================================================================
+   Landing on the right place when the URL carries a #hash
+
+   The browser jumps to the target as soon as it parses the document, which is
+   before the web fonts have swapped in and before the images below have taken
+   their space. Everything above the target then grows and pushes it down, so a
+   nav link or a shared link landed anywhere from sixty to a hundred and sixty
+   pixels short. Re-aim once things have settled, and never after the reader has
+   started scrolling for themselves.
+   ========================================================================== */
+
+(function () {
+  if (!window.location.hash) { return; }
+
+  var moved = false;
+  var markMoved = function () { moved = true; };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (evt) {
+    window.addEventListener(evt, markMoved, { passive: true, once: true });
+  });
+
+  function target() {
+    try { return document.querySelector(window.location.hash); } catch (e) { return null; }
+  }
+
+  function aim(el) {
+    // scrollIntoView honours scroll-margin-top, which is what clears the fixed bar.
+    var root = document.documentElement;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    el.scrollIntoView();
+    root.style.scrollBehavior = previous;
+  }
+
+  /* The icon font and the images above the target keep arriving for a while, and each
+     one moves the target again. Rather than guess a delay, keep watching for two
+     seconds and re-aim whenever it has drifted. Checking to the end rather than
+     stopping at the first steady reading matters: the shifts come in bursts with
+     gaps between them, and stopping in a gap left the target short. */
+  function settle() {
+    var deadline = Date.now() + 2000;
+
+    (function tick() {
+      if (moved) { return; }
+      var el = target();
+      if (!el) { return; }
+
+      if (Math.abs(el.getBoundingClientRect().top - wanted(el)) > 2) { aim(el); }
+      if (Date.now() < deadline) { setTimeout(tick, 100); }
+    }());
+  }
+
+  /* Where the target should sit: its own scroll-margin-top, which is the value each
+     component already sets to clear the fixed bar. */
+  function wanted(el) {
+    var margin = parseFloat(window.getComputedStyle(el).scrollMarginTop);
+    return isNaN(margin) ? 0 : margin;
+  }
+
+  if (document.readyState === 'complete') { settle(); }
+  else { window.addEventListener('load', settle); }
+}());
+
+
+/* ==========================================================================
    Actions that should occur when the page has been fully loaded
    ========================================================================== */
 

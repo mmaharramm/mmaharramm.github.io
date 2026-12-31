@@ -91,7 +91,10 @@ $ed-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", mono
   margin: 0;
   padding: 0;
   list-style: none;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+  /* `min(240px, 100%)` rather than a bare 240px: on a 320px phone the card's padding
+     leaves 223px, and a hard 240px floor made the tiles stick out of it. */
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
 }
 .hx-tile {
   position: relative;

@@ -145,7 +145,16 @@ td > code {
   color: var(--global-code-text-color);
   padding-top: 0.1rem;
   padding-bottom: 0.1rem;
-  font-size: $type-size-6;
+
+  /* `em` keeps code in proportion to its surroundings, but it compounds: inside text
+     that is already small it fell to 9.6px. The rem floor stops that without changing
+     code in ordinary prose, where the two work out the same. */
+  font-size: max(#{$type-size-6}, 0.75rem);
+
+  /* A long token used to push the whole page sideways on a phone, because inline code
+     has no break opportunities of its own. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
   background: var(--global-code-background-color);
   border: 1px solid var(--global-thead-color);
   border-radius: $border-radius;

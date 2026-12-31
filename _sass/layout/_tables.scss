@@ -5,6 +5,7 @@
 table {
   margin-bottom: 1em;
   width: 100%;
+  max-width: 100%;
   font-family: $global-font-family;
   font-size: $type-size-6;
   border-collapse: collapse;
@@ -35,4 +36,21 @@ td {
 
 tr, td, th {
   vertical-align: middle;
+}
+
+/* A very long word in a cell would otherwise widen its column without limit. Note this
+   is `break-word` rather than `anywhere`: `anywhere` also counts towards the column's
+   minimum width, which let a narrow column collapse to one character and stack a word
+   like "passive" down the page a letter at a time. */
+td, th {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* On a phone the wider comparison tables were a dozen pixels too wide for the column
+   and pushed the page sideways. Tighter cells and a slightly smaller face buy more
+   than that back, and keep every column reading as whole words. */
+@media (max-width: 480px) {
+  table { font-size: 0.8em; }
+  th, td { padding: 0.3em; }
 }
