@@ -1,8 +1,12 @@
 # Projects shown on the home page, newest first. Empty list = "Projects coming soon."
-# Example:
-# - year: 2026
-#   title: "Project name"
-#   description: "One or two sentences."
-#   url: ""                      # optional link (repo, demo, post)
-#   icon: "fas fa-terminal"      # optional Font Awesome class
-[]
+# Fields: year, title, description, url (optional), icon (optional Font Awesome class),
+# image (optional mark or screenshot, with image_width and image_height for its aspect).
+
+- year: 2026
+  title: "Volk"
+  description: "A self-hosted defensive AI framework for threat hunting and incident response. It keeps the evidence, the uncertainty, the coverage gaps and the human decisions in one record, so a hunt that finds nothing still shows what was searched and what the log source could not confirm. Read-only by default, and a person closes the case."
+  url: "https://github.com/mmaharramm/volk-ai"
+  icon: "fas fa-shield-dog"
+  image: "/images/projects/volk-logo.svg"
+  image_width: 328
+  image_height: 104

@@ -310,26 +310,25 @@ $hx-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", mon
   .hx-section-intro { margin-bottom: 1.1rem; }
 }
 
+/* No chevron here. The section titles above own that mark, and repeating it doubled
+   just made noise. The shield ties the heading to the pill that jumps to it. No count
+   either: how many were reported is not the point. */
 .hx-subsection-title {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.55rem;
   margin: 0 0 0.45rem;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
   border: 0;
+
+  > i {
+    font-size: 0.85em;
+    color: var(--hx-accent);
+  }
 }
 
-.hx-count {
-  padding: 0.22rem 0.5rem;
-  border-radius: 999px;
-  background: var(--hx-pill-bg);
-  color: var(--global-text-color-light);
-  font-family: $hx-mono;
-  font-size: 0.68rem;
-  line-height: 1;
-}
 
 .hx-highlights {
   list-style: none;

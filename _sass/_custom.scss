@@ -262,6 +262,10 @@ $hx-nav-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", 
   grid-template-columns: 1fr;
 
   @include breakpoint($medium) { grid-template-columns: repeat(2, 1fr); }
+
+  /* A lone project takes the full row. In a two-column grid on its own it sat in a
+     narrow half with the other half empty, and the description broke over eight lines. */
+  > :only-child { grid-column: 1 / -1; }
 }
 
 .hx-project {
@@ -290,6 +294,45 @@ a.hx-project:hover, a.hx-project:focus-visible {
 
 .hx-project__title { font-weight: 700; font-size: 1.05rem; i { color: var(--hx-accent); } }
 .hx-project__desc  { font-size: 0.9rem; color: var(--global-text-color-light); }
+
+/* A card with the project's own mark. The art sits above the text on a phone and
+   beside it from tablet up. */
+.hx-project--with-art {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+
+  @include breakpoint($medium) {
+    grid-template-columns: 200px 1fr;
+    gap: 1.6rem;
+  }
+}
+
+.hx-project__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+/* The tile stays light in both themes on purpose. The Volk mark is a near-black teal
+   with cream highlights, so it disappears against the dark surface. */
+.hx-project__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1rem;
+  border-radius: 9px;
+  background: #f1f0eb;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 168px;
+    height: auto;
+  }
+}
 
 /* ---------- Contact ---------- */
 .hx-contact {

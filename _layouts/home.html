@@ -150,14 +150,13 @@ layout: default
     <p class="hx-section-more">
       <a class="hx-pill" href="{{ '/bug-bounty/' | relative_url }}"><i class="fas fa-list-check" aria-hidden="true"></i>Methodology and checklist</a>
       <a class="hx-pill" href="{{ '/bug-bounty/#toolkit' | relative_url }}"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>{{ bb_tools }} tools in {{ site.data.bugbounty_tools.size }} stages</a>
-      {% if disclosure_count > 0 %}<a class="hx-pill hx-pill--accent" href="#disclosures"><i class="fas fa-shield-halved" aria-hidden="true"></i>{{ disclosure_count }} disclosures</a>{% endif %}
+      {% if disclosure_count > 0 %}<a class="hx-pill hx-pill--accent" href="#disclosures"><i class="fas fa-shield-halved" aria-hidden="true"></i>{{ h.disclosures_title }}</a>{% endif %}
     </p>
 
     <!-- ===== Disclosures, a subsection of Bug Bounty ===== -->
     <div class="hx-subsection" id="disclosures">
       <h3 class="hx-subsection-title">
-        <span class="hx-green" aria-hidden="true">&gt;&gt;</span> {{ h.disclosures_title }}
-        {% if disclosure_count > 0 %}<span class="hx-count">{{ disclosure_count }}</span>{% endif %}
+        <i class="fas fa-shield-halved" aria-hidden="true"></i>{{ h.disclosures_title }}
       </h3>
       <p class="hx-section-intro">{{ h.disclosures_intro }}</p>
 
@@ -189,10 +188,30 @@ layout: default
 
     <div class="hx-projects">
       {% for p in site.data.projects %}
-        {% if p.url and p.url != "" %}<a class="hx-project" href="{{ p.url }}"{% if p.url contains '://' %} rel="noopener noreferrer"{% endif %}>{% else %}<div class="hx-project">{% endif %}
-          <span class="hx-project__year">{{ p.year }}</span>
-          <span class="hx-project__title">{% if p.icon and p.icon != "" %}<i class="{{ p.icon }} fa-fw" aria-hidden="true"></i> {% endif %}{{ p.title }}</span>
-          <span class="hx-project__desc">{{ p.description }}</span>
+        {%- comment -%}
+          An `image` in _data/projects.yml turns the card into a two-part layout: the
+          project's own mark on the left, the text on the right. Without one the card
+          keeps its original single-column shape.
+        {%- endcomment -%}
+        {% if p.url and p.url != "" %}<a class="hx-project{% if p.image and p.image != "" %} hx-project--with-art{% endif %}" href="{{ p.url }}"{% if p.url contains '://' %} rel="noopener noreferrer"{% endif %}>{% else %}<div class="hx-project{% if p.image and p.image != "" %} hx-project--with-art{% endif %}">{% endif %}
+          {% if p.image and p.image != "" %}
+          <span class="hx-project__art" aria-hidden="true">
+            <img src="{{ p.image | relative_url }}" alt="" width="{{ p.image_width | default: 328 }}" height="{{ p.image_height | default: 104 }}" loading="lazy" decoding="async">
+          </span>
+          {% endif %}
+          <span class="hx-project__body">
+            <span class="hx-project__year">{{ p.year }}</span>
+            {%- comment -%}
+              The icon stands in for a mark. With a real one on the card it would be a
+              second mark for the same thing, so the image wins when both are set.
+              Liquid has no compound boolean, hence the flag.
+            {%- endcomment -%}
+            {% assign show_icon = false %}
+            {% if p.icon and p.icon != "" %}{% assign show_icon = true %}{% endif %}
+            {% if p.image and p.image != "" %}{% assign show_icon = false %}{% endif %}
+            <span class="hx-project__title">{% if show_icon %}<i class="{{ p.icon }} fa-fw" aria-hidden="true"></i> {% endif %}{{ p.title }}</span>
+            <span class="hx-project__desc">{{ p.description }}</span>
+          </span>
         {% if p.url and p.url != "" %}</a>{% else %}</div>{% endif %}
       {% else %}
         <p class="hx-empty">Projects coming soon.</p>
