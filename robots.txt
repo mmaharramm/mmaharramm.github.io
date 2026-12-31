@@ -93,3 +93,5 @@ Disallow: /contact/
 Disallow: /writeups/
 
 Sitemap: {{ "/sitemap.xml" | absolute_url }}
+
+Any scanning and enumeration activity by bots or AI tools are being logged and being fingerprinted to the root cause and root source.   
