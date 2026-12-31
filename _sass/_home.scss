@@ -296,6 +296,41 @@ $hx-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", mon
   margin: 1.5rem 0 0.8rem;
 }
 
+/* ---------- A subsection inside a card ---------- */
+/* Disclosures sit inside the Bug Bounty card, because they are what the methodology
+   produced. The rule above and the smaller heading say "part of this section". The
+   count badge, the accent pill further up the card and the nav entry keep it from
+   reading as a footnote. The id lives on this wrapper, so /#disclosures lands here. */
+.hx-subsection {
+  margin: 2.2rem 0 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--global-border-color);
+  scroll-margin-top: 90px;
+
+  .hx-section-intro { margin-bottom: 1.1rem; }
+}
+
+.hx-subsection-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  border: 0;
+}
+
+.hx-count {
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: var(--hx-pill-bg);
+  color: var(--global-text-color-light);
+  font-family: $hx-mono;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
 .hx-highlights {
   list-style: none;
   margin: 0;

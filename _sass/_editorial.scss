@@ -77,6 +77,13 @@ $ed-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", mono
   &:hover, &:focus-visible { background: var(--hx-pill-bg-hover); color: var(--hx-accent); }
 }
 
+/* The pill that jumps down to the Disclosures subsection. Outlined so it reads as the
+   substantive entry in the row rather than one more navigation crumb. */
+.hx-pill--accent {
+  border: 1px solid var(--hx-accent);
+  color: var(--hx-accent);
+}
+
 /* ---------- Certification tiles ---------- */
 .hx-tiles {
   display: grid;
