@@ -25,6 +25,7 @@ if (rail) {
   const barEl = rail.querySelector('[data-bb-bar]');
   const resetEl = rail.querySelector('[data-bb-reset]');
   const hintEl = rail.querySelector('[data-bb-hint]');
+  const doneEl = rail.querySelector('[data-bb-done]');
 
   /* ---- stored ticks ------------------------------------------------------ */
 
@@ -51,18 +52,26 @@ if (rail) {
 
   /* ---- progress ---------------------------------------------------------- */
 
-  let reached = 0; // how far down the page the reader has been, as a step index
+  /* Which step you are in right now, 1-based, and 0 while the header is still on screen
+     above the first one. It follows the page in both directions.
+
+     This used to be a high-water mark that only ever went up, and it was also added to
+     the number of ticked steps. Two consequences, both wrong under a heading that says
+     "Where you are": once you had scrolled to the foot of the page it read 29 / 29 for
+     the rest of the visit, including back at the top, and the figure disagreed with the
+     entry the rail was highlighting. */
+  let position = 0;
 
   const paint = () => {
-    /* A step counts as covered if you have scrolled past it or ticked it. Taking the
-       union rather than the larger of the two means ticking something further down
-       still moves the number, which is what anyone who clicks a tick expects. */
-    let shown = reached;
-    done.forEach((id) => {
-      if (order.indexOf(id) >= reached) shown += 1;
-    });
-    if (countEl) countEl.textContent = `${shown} / ${total}`;
-    if (barEl) barEl.style.width = `${Math.round((shown / total) * 100)}%`;
+    if (countEl) countEl.textContent = `${position} / ${total}`;
+    if (barEl) barEl.style.width = `${Math.round((position / total) * 100)}%`;
+    /* Ticks are counted separately on purpose. Marking a step done is a claim about the
+       work; the figure above is about where you are on the page. Adding them together
+       produced a number that answered neither question. */
+    if (doneEl) {
+      doneEl.textContent = done.size ? `${done.size} ticked` : '';
+      doneEl.hidden = done.size === 0;
+    }
     if (resetEl) resetEl.hidden = done.size === 0;
   };
 
@@ -137,9 +146,11 @@ if (rail) {
       li.classList.add('is-current');
       revealItem(li);
     }
+    /* indexOf(null) is -1, so leaving the first section behind on the way back up puts
+       this at 0, which is the honest answer while the header is on screen. */
     const idx = order.indexOf(id);
-    if (idx + 1 > reached) {
-      reached = idx + 1;
+    if (idx + 1 !== position) {
+      position = idx + 1;
       paint();
     }
   };

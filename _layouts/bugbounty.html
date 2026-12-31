@@ -90,7 +90,12 @@ layout: default
         </ol>
         </div>
 
+        {%- comment -%}
+          The ticked total lives here rather than next to "Where you are", which counts
+          the step you are reading. The two answer different questions.
+        {%- endcomment -%}
         <p class="hx-bbrail__foot">
+          <span class="hx-bbrail__done" data-bb-done hidden></span>
           <button type="button" class="hx-bbrail__reset" data-bb-reset hidden>Clear progress</button>
         </p>
       </div>

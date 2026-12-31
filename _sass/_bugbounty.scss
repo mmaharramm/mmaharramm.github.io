@@ -278,7 +278,21 @@ $bb-stick-tool: 9rem;     /* clears the masthead and the sticky find bar beneath
   }
 }
 
-.hx-bbrail__foot { margin: 0.7rem 0 0; }
+.hx-bbrail__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0.7rem 0 0;
+}
+
+.hx-bbrail__done {
+  font-family: $hx-mono;
+  font-size: 0.72rem;
+  color: var(--global-text-color-light);
+
+  &[hidden] { display: none; }
+}
 
 .hx-bbrail__reset {
   padding: 0;
