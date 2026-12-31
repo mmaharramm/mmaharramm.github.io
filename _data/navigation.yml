@@ -8,5 +8,7 @@ main:
     url: /#hackthebox
   - title: "Bug Bounty"
     url: /#bugbounty
+  - title: "Disclosures"
+    url: /#disclosures
   - title: "Projects"
     url: /#projects
